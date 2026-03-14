@@ -1,0 +1,60 @@
+from animals import Dog, Cat, Parrot
+from shelter import Shelter
+
+shelter = Shelter()
+shelter.load()
+
+while True:
+
+    print("\n1 - Добавить")
+    print("2 - Показать")
+    print("3 - Удалить")
+    print("4 - Сохранить")
+    print("5 - Сколько животных")
+    print("6 - Выход")
+
+    choice = input("Выбор: ")
+
+    try:
+
+        if choice == "1":
+
+            t = input("Тип (dog/cat/parrot): ").lower()
+            name = input("Имя: ")
+            age = int(input("Возраст: "))
+
+            if t == "dog":
+                shelter.add_animal(Dog(name, age))
+
+            elif t == "cat":
+                shelter.add_animal(Cat(name, age))
+
+            elif t == "parrot":
+                shelter.add_animal(Parrot(name, age))
+
+            else:
+                print("Неизвестное животное")
+
+        elif choice == "2":
+            shelter.show_animals()
+
+        elif choice == "3":
+            name = input("Имя животного: ")
+            shelter.remove_animal(name)
+
+        elif choice == "4":
+            shelter.save()
+            print("Сохранено")
+
+        elif choice == "5":
+            print("Животных:", len(shelter))
+
+        elif choice == "6":
+            shelter.save()
+            break
+
+        else:
+            print("Ошибка ввода")
+
+    except Exception as e:
+        print("Ошибка:", e)
